@@ -154,7 +154,7 @@
     font-size: 40px;
     color: var(--primary);
     background: rgba(37, 99, 235, .1);
-    padding: 5px;
+    padding: 5px 10px;
     height: 70px;
     border-radius: 12px;
     display: flex;
