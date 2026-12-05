@@ -186,12 +186,7 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem
 .note { color: var(--muted); font-size: 0.9rem; margin: -10px 0 22px; }
 
 /* About page */
-@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
-.portrait { padding: 4px; border-radius: 22px; background: conic-gradient(from var(--a), #3d8bff, #22d3ee, #5eead4, #3d8bff); animation: spin-a 7s linear infinite; max-width: 340px; }
-.portrait .mono { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; background: radial-gradient(circle at 30% 20%, #14295a, var(--hero-bg) 70%); }
-.portrait .mono span { font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 22vw, 8.5rem); letter-spacing: -0.06em; line-height: 1; background: linear-gradient(135deg, #8dbbff, #22d3ee 55%, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@keyframes spin-a { to { --a: 360deg; } }
 .about-text .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 22px; }
 .scrub .sw { opacity: .2; transition: opacity .3s; }
 .scrub .sw.on { opacity: 1; }
@@ -253,8 +248,7 @@ footer a:hover { color: var(--hero-fg); }
   .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .panels { grid-template-columns: minmax(0, 1fr); }
   .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .portrait { max-width: 280px; }
-}
+  }
 @media (max-width: 520px) {
   :root { --bar-h: 96px; }
   .nav { padding-block: 10px; }
