@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Monts'i</title>
+<meta name="description" content="Web apps, tools and experiments built by Ntate Monts&#x27;i, with live demos and source code.">
+<meta name="theme-color" content="#040c1f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/x-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="topbar">
+  <div id="prog" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">Monts'i</a>
+      <div class="nav-links"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    </nav>
+  </div>
+</div>
+<div id="ring" aria-hidden="true"><i></i></div>
+<header class="hero page-hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-body">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h1 aria-label="Things I have built"><span class="w" aria-hidden="true"><span style="--i:0">Things</span></span> <span class="w" aria-hidden="true"><span style="--i:1">I</span></span> <span class="w" aria-hidden="true"><span style="--i:2">have</span></span> <span class="w em" aria-hidden="true"><span style="--i:3">built</span></span></h1>
+        <p class="lede">Stores, tools and team projects, with live demos and code wherever they exist.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="wrap" aria-labelledby="w-h">
+  <div class="sec-head rv"><h2 id="w-h">All projects</h2><p class="sec-note">6 projects, from finished apps to plans.</p></div>
+  <div class="work">
+      <article class="proj rv">
+        <div>
+          <h3>E-Commerce Platform <span class="pill done">Completed</span></h3>
+          <p>A clothing store with a Node.js REST API and SQLite database behind a JavaScript storefront.</p>
+          <ul class="chips"><li>JavaScript</li><li>Node.js</li><li>SQLite</li><li>REST API</li></ul>
+          <div class="links"><a href="https://clothingstore-eb15.onrender.com" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Montsi0721/clothingStore" target="_blank" rel="noopener">Code</a></div>
+        </div>
+        <dl class="metrics"><div><dd>4k</dd><dt>Lines</dt></div><div><dd>2</dd><dt>Months</dt></div></dl>
+      </article>
+      <article class="proj rv">
+        <div>
+          <h3>Flower Store Web App <span class="pill done">Completed</span></h3>
+          <p>An online flower shop on MongoDB with a REST API, built in a single month.</p>
+          <ul class="chips"><li>JavaScript</li><li>MongoDB</li><li>REST API</li></ul>
+          <div class="links"><a href="https://paper-bloom.onrender.com" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Montsi0721/Paper-Bloom" target="_blank" rel="noopener">Code</a></div>
+        </div>
+        <dl class="metrics"><div><dd>5.2k</dd><dt>Lines</dt></div><div><dd>1</dd><dt>Month</dt></div></dl>
+      </article>
+      <article class="proj rv">
+        <div>
+          <h3>Code Snippet Manager <span class="pill done">Completed</span></h3>
+          <p>A tool for saving and organising code snippets, with syntax highlighting from Prism.js.</p>
+          <ul class="chips"><li>JavaScript</li><li>Express.js</li><li>SQLite</li><li>Prism.js</li></ul>
+          <div class="links"><span class="off">Links coming soon</span></div>
+        </div>
+        <dl class="metrics"><div><dd>8.7k</dd><dt>Lines</dt></div><div><dd>3</dd><dt>Months</dt></div></dl>
+      </article>
+      <article class="proj rv">
+        <div>
+          <h3>Restaurant Website <span class="pill live">In progress</span></h3>
+          <p>A restaurant site built with a team of three, using PHP and SQL on the back end.</p>
+          <ul class="chips"><li>JavaScript</li><li>PHP</li><li>SQL</li></ul>
+          <div class="links"><a href="https://res-site.onrender.com/" target="_blank" rel="noopener">Preview</a><a href="https://github.com/Montsi0721/res-site" target="_blank" rel="noopener">Code</a></div>
+        </div>
+        <dl class="metrics"><div><dd>3</dd><dt>Contributors</dt></div><div class="meter"><dd>85%</dd><dt>Complete</dt><span class="bar" role="img" aria-label="85 percent complete" style="--w:85%"><i></i></span></div></dl>
+      </article>
+      <article class="proj rv">
+        <div>
+          <h3>Supplier Manager <span class="pill done">Web app</span></h3>
+          <p>A supplier management app with an Express API, SQLite storage and a vanilla JavaScript front end.</p>
+          <ul class="chips"><li>Express</li><li>SQLite</li><li>JavaScript</li></ul>
+          
+        </div>
+        <dl class="metrics"></dl>
+      </article>
+      <article class="proj rv">
+        <div>
+          <h3>API Gateway Service <span class="pill plan">Planned</span></h3>
+          <p>A gateway service for routing and rate-limiting API traffic. Design and roadmap are still being written.</p>
+          <ul class="chips"><li>Node.js</li><li>Redis</li><li>Docker</li><li>Kubernetes</li></ul>
+          
+        </div>
+        <dl class="metrics"><div><dd>6</dd><dt>Months est.</dt></div><div><dd>0%</dd><dt>Complete</dt></div></dl>
+      </article>
+  </div>
+</section>
+</main>
+
+<div class="cta-band">
+  <div class="blob c1"></div><div class="blob c2"></div>
+  <div class="wrap">
+    <div>
+      <h2>Let's build something</h2>
+      <p>Have a project in mind, or just want to say hello? Send me a message.</p>
+    </div>
+    <a class="btn btn-primary" href="contact.html">Get in touch</a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Ntate Monts'i</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://github.com/Montsi0721" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

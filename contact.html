@@ -1,280 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Me</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="assets/logo.png">
-    <link rel="stylesheet" href="styles/general.css">
-    <link rel="stylesheet" href="styles/contact.css">
-    <style>
-        .error-message,
-        .success-message {
-            position: fixed;
-            padding: 10px;
-            margin: 0px 5vw;
-            border-radius: 4px;
-            font-size: 14px;
-            z-index: 2;
-            display: none;
-        }
-
-        .error-message {
-            color: #dc3545;
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .success-message {
-            color: #155724;
-            background-color: #d4edda;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .form-group input.error,
-        .form-group textarea.error {
-            border-color: #dc3545;
-        }
-        
-        .required {
-            color: #dc3545;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Monts'i</title>
+<meta name="description" content="Get in touch with Ntate Monts&#x27;i for projects, collaboration or hiring.">
+<meta name="theme-color" content="#040c1f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/x-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-
 <body>
-    <script src="javascript/header.js"></script>
-    <div class="content">
-        <h1>Get In Touch</h1>
-
-        <!-- Success Message (hidden by default) -->
-        <div id="successMessage" class="success-message">
-            Thank you for your message! I'll get back to you soon.
-        </div>
-
-        <!-- Error Message (hidden by default) -->
-        <div id="errorMessage" class="error-message">
-            There was an error sending your message. Please try again or email me directly at montsikhotso@gmail.com
-        </div>
-
-        <div class="contact-container">
-            <div class="contact-info">
-                <h2>Contact Information</h2>
-                <p>Feel free to reach out to me for any inquiries or collaboration opportunities.</p>
-
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3>Location</h3>
-                        <p>Maseru, Lesotho</p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3>Email</h3>
-                        <p>montsikhotso@gmail.com</p>
-                    </div>
-                </div>
-
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h3>Phone</h3>
-                        <p>+266 5793 2975</p>
-                    </div>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://github.com/Montsi0721" class="social-link" target="_blank">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="#" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="#" class="social-link">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="social-link">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="contact-form">
-                <h2>Send Me a Message</h2>
-                <form id="contactForm" action="https://formspree.io/f/xnnekzra" method="POST">
-                    <div class="form-group">
-                        <label for="name">Your Name <span class="required">*</span></label>
-                        <input type="text" id="name" name="name" class="form-control" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Your Email <span class="required">*</span></label>
-                        <input type="email" id="email" name="email" class="form-control" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject <span class="required">*</span></label>
-                        <input type="text" id="subject" name="subject" class="form-control" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Your Message <span class="required">*</span></label>
-                        <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
-                    </div>
-
-                    <!-- Honeypot field for spam protection -->
-                    <input type="text" name="_gotcha" style="display:none">
-                    
-                    <!-- Add a hidden field to customize the email subject -->
-                    <input type="hidden" name="_subject" value="New Contact Form Submission">
-                    
-                    <!-- Add a reply-to field -->
-                    <input type="hidden" name="_replyto" value="%email%">
-
-                    <button type="submit" class="submit-btn">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
-            </div>
-        </div>
-        
-        <div class="map-container">
-            <div class="map-placeholder">
-                <i class="fas fa-map-marked-alt"></i>
-                <p>Maseru, Lesotho</p>
-            </div>
-        </div>
+<div class="topbar">
+  <div id="prog" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="index.html">Monts'i</a>
+      <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div>
+    </nav>
+  </div>
+</div>
+<div id="ring" aria-hidden="true"><i></i></div>
+<header class="hero page-hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-body">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1 aria-label="Get in touch"><span class="w" aria-hidden="true"><span style="--i:0">Get</span></span> <span class="w em" aria-hidden="true"><span style="--i:1">in</span></span> <span class="w em" aria-hidden="true"><span style="--i:2">touch</span></span></h1>
+        <p class="lede">Questions, collaborations or a project in mind? Send a message and I will reply as soon as I can.</p>
+      </div>
     </div>
-    
-    <script src="javascript/footer.js"></script>
-    <script src="javascript/theme.js"></script>
-    <script>
-        // Client-side validation and form handling
-        document.getElementById('contactForm').addEventListener('submit', function(event) {
-            // Clear previous messages
-            document.getElementById('successMessage').style.display = 'none';
-            document.getElementById('errorMessage').style.display = 'none';
-            
-            let isValid = true;
-            const inputs = this.querySelectorAll('input[required], textarea[required]');
-            
-            // Remove error classes
-            inputs.forEach(input => {
-                input.classList.remove('error');
-            });
-            
-            // Validate required fields
-            inputs.forEach(input => {
-                if (!input.value.trim()) {
-                    isValid = false;
-                    input.classList.add('error');
-                }
-            });
-            
-            // Email validation
-            const emailInput = document.getElementById('email');
-            if (emailInput.value) {
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailPattern.test(emailInput.value)) {
-                    isValid = false;
-                    emailInput.classList.add('error');
-                    showError('Please enter a valid email address');
-                }
-            }
-            
-            // Name validation (minimum 2 characters)
-            const nameInput = document.getElementById('name');
-            if (nameInput.value && nameInput.value.trim().length < 2) {
-                isValid = false;
-                nameInput.classList.add('error');
-                showError('Name must be at least 2 characters');
-            }
-            
-            // Message validation (minimum 10 characters)
-            const messageInput = document.getElementById('message');
-            if (messageInput.value && messageInput.value.trim().length < 10) {
-                isValid = false;
-                messageInput.classList.add('error');
-                showError('Message must be at least 10 characters');
-            }
-            
-            if (!isValid) {
-                event.preventDefault();
-                return false;
-            }
-            
-            // If validation passes, show loading state
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
-            
-            // Submit via AJAX for better UX
-            event.preventDefault();
-            
-            const formData = new FormData(this);
-            
-            fetch(this.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => {
-                if (response.ok) {
-                    document.getElementById('successMessage').style.display = 'block';
-                    setTimeout(function() {
-                        document.getElementById('successMessage').style.display = 'none';
-                    }, 4000);
-                    this.reset();
-                } else {
-                    throw new Error('Form submission failed');
-                }
-            })
-            .catch(error => {
-                document.getElementById('errorMessage').style.display = 'block';
-                setTimeout(function() {
-                    document.getElementById('successMessage').style.display = 'none';
-                }, 4000);
-                
-                // Fallback: try regular form submission
-                console.log('AJAX failed, trying regular submission...');
-                this.submit();
-            })
-            .finally(() => {
-                // Reset button state
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            });
-            
-            return false;
-        });
-        
-        function showError(message) {
-            alert(message);
-        }
-        
-        // Clear message textarea after 3 seconds if it contains default text
-        window.addEventListener('load', function() {
-            const messageTextarea = document.getElementById('message');
-            if (messageTextarea.value.includes('Something went wrong!')) {
-                setTimeout(() => {
-                    messageTextarea.value = '';
-                }, 3000);
-            }
-        });
-    </script>
+  </div>
+</header>
+<main>
+<section class="wrap" aria-labelledby="c-h">
+  <div class="contact-grid">
+    <div class="rv">
+      <h2 id="c-h">Contact details</h2>
+      <ul class="info-list">
+        <li><small>Email</small><a href="mailto:montsikhotso@gmail.com">montsikhotso@gmail.com</a></li>
+        <li><small>Phone</small><a href="tel:+26657932975">+266 5793 2975</a></li>
+        <li><small>GitHub</small><a href="https://github.com/Montsi0721" target="_blank" rel="noopener">github.com/Montsi0721</a></li>
+      </ul>
+    </div>
+    <form class="contact-form rv d1" id="contactForm" action="https://formspree.io/f/xnnekzra" method="POST" novalidate>
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea><span class="err" aria-live="polite"></span></div>
+      <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_subject" value="New contact form submission">
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Ntate Monts'i</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://github.com/Montsi0721" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+<script src="js/site.js"></script>
 </body>
 </html>
