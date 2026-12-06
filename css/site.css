@@ -27,6 +27,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 12px); }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; }
 img { max-width: 100%; }
+.profile-card img { max-width: none; }
 :focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
