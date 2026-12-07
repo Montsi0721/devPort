@@ -19,8 +19,9 @@
   <div id="prog" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="34" height="34">Monts'i</a>
+      <a class="brand" href="index.html" aria-label="Monts'i, home"><span class="mark"><img src="assets/logo.png" alt="" width="30" height="30"></span><span class="who"><b>Monts'i</b><small>Software engineer</small></span></a>
       <div class="nav-links"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></div>
+      <a class="nav-cta" href="contact.html">Hire me</a>
     </nav>
   </div>
 </div>
@@ -51,12 +52,6 @@
     </div>
     <form class="contact-form rv d1" id="contactForm" action="https://formspree.io/f/xnnekzra" method="POST" novalidate>
       <div class="form-head"><h2>Send a message</h2><p>I usually reply within a day.</p></div>
-      <fieldset class="topics"><legend>What is this about?</legend>
-        <label><input type="radio" name="topic" value="Project" checked><span>Project</span></label>
-        <label><input type="radio" name="topic" value="Hiring"><span>Hiring</span></label>
-        <label><input type="radio" name="topic" value="Collaboration"><span>Collaboration</span></label>
-        <label><input type="radio" name="topic" value="Just saying hi"><span>Just saying hi</span></label>
-      </fieldset>
       <div class="row2">
         <div class="field"><input id="name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="name">Your name</label><span class="err" aria-live="polite"></span></div>
         <div class="field"><input id="email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="email">Your email</label><span class="err" aria-live="polite"></span></div>

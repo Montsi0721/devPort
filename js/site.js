@@ -122,6 +122,7 @@
   function onScroll() {
     ticking = false;
     var max = root.scrollHeight - window.innerHeight;
+    var tb = $('.topbar'); if (tb) tb.classList.toggle('scrolled', window.scrollY > 24);
     if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
     if (words.length) {
       var vh = window.innerHeight, top = big.getBoundingClientRect().top;
