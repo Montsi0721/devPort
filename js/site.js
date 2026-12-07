@@ -137,30 +137,37 @@
   /* Contact form */
   (function () {
     var form = $('#contactForm'); if (!form) return;
-    var status = $('#formStatus');
-    function say(msg, cls) { status.textContent = msg; status.className = cls || ''; }
+    var status = $('#formStatus'), done = $('#done'), btn = $('button[type="submit"]', form), msg = $('#message'), count = $('#count');
+    function say(t, cls) { status.textContent = t; status.className = cls || ''; }
     function check(el) {
-      var f = el.closest('.field'), err = $('.err', f), msg = '';
-      if (!el.value.trim()) msg = 'Please fill this in.';
-      else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) msg = 'Enter a valid email address.';
-      f.classList.toggle('bad', !!msg); err.textContent = msg;
-      return !msg;
+      var f = el.closest('.field'), err = $('.err', f), m = '', v = el.value.trim();
+      if (!v) m = 'Please fill this in.';
+      else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) m = 'Enter a valid email address.';
+      else if (el.id === 'message' && v.length < 10) m = 'A little more detail, please (10+ characters).';
+      f.classList.toggle('bad', !!m); f.classList.toggle('good', !m); err.textContent = m;
+      return !m;
     }
     var fields = $$('input[required], textarea[required]', form);
-    fields.forEach(function (el) { el.addEventListener('blur', function () { check(el); }); });
+    fields.forEach(function (el) {
+      el.addEventListener('blur', function () { check(el); });
+      el.addEventListener('input', function () { if (el.closest('.field').classList.contains('bad')) check(el); });
+    });
+    msg.addEventListener('input', function () { count.textContent = msg.value.length + ' / 1000'; });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true; fields.forEach(function (el) { if (!check(el)) ok = false; });
-      if (!ok) { say('Please fix the highlighted fields.', 'fail'); return; }
-      var btn = $('button[type="submit"]', form); btn.disabled = true; say('Sending...');
+      var ok = true, first = null;
+      fields.forEach(function (el) { if (!check(el)) { ok = false; if (!first) first = el; } });
+      if (!ok) { say('Please fix the highlighted fields.', 'fail'); first.focus(); return; }
+      btn.disabled = true; btn.classList.add('busy'); $('.lbl', btn).textContent = 'Sending'; say('');
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
-          if (r.ok) { form.reset(); say("Thanks for your message. I'll get back to you soon.", 'ok'); }
+          if (r.ok) { form.reset(); count.textContent = '0 / 1000'; $$('.field', form).forEach(function (f) { f.classList.remove('good', 'bad'); }); done.hidden = false; }
           else { say('The message did not send. Please try again or email me directly.', 'fail'); }
         })
         .catch(function () { say('The message did not send. Please try again or email me directly.', 'fail'); })
-        .then(function () { btn.disabled = false; });
+        .then(function () { btn.disabled = false; btn.classList.remove('busy'); $('.lbl', btn).textContent = 'Send message'; });
     });
+    $('#again').addEventListener('click', function () { done.hidden = true; $('#name').focus(); });
   })();
 
   if (reduce) return;
